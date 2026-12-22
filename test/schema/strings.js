@@ -223,4 +223,24 @@ describe('Strings', () => {
     })
   })
 
+  describe('ReDoS protection', () => {
+    it('should handle strings with many dots and no @ in linear time', () => {
+      const start = Date.now()
+      const schema = toJsonSchema({name: `a${'_.'.repeat(5000)}`})
+      const elapsed = Date.now() - start
+
+      schema.should.deep.equal({type: 'object', properties: {name: {type: 'string'}}})
+      elapsed.should.be.below(1000)
+    })
+
+    it('should handle long whitespace strings without colon in linear time', () => {
+      const start = Date.now()
+      const schema = toJsonSchema({text: `${' '.repeat(5000)}a`})
+      const elapsed = Date.now() - start
+
+      schema.should.deep.equal({type: 'object', properties: {text: {type: 'string'}}})
+      elapsed.should.be.below(1000)
+    })
+  })
+
 })
