@@ -37,6 +37,11 @@ module.exports = {
     'object-curly-spacing': ['error', 'never'],
     'no-plusplus': 'off',
     'no-confusing-arrow': 'off',
-    'arrow-parens': ['error', 'as-needed']
+    'arrow-parens': ['error', 'as-needed'],
+    'implicit-arrow-linebreak': 'off',
+    'function-paren-newline': 'off',
+    'function-call-argument-newline': 'off',
+    'operator-linebreak': 'off',
+    'import/order': 'off',
   }
 }

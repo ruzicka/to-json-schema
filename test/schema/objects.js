@@ -1,8 +1,17 @@
 'use strict'
 
 const should = require('chai').should()
-const omit = require('lodash.omit')
 const merge = require('lodash.merge')
+
+const omit = (obj, keysToOmit) => {
+  const result = {}
+  Object.keys(obj).forEach(key => {
+    if (keysToOmit.indexOf(key) < 0) {
+      result[key] = obj[key]
+    }
+  })
+  return result
+}
 
 const testSchemaWithAndWithoutMerge = require('../helpers/testSchema').tesSchemaWithAndWithoutArrayMerge
 const testSchemaNormal = require('../helpers/testSchema').testSchemaWithoutArrayMerge
